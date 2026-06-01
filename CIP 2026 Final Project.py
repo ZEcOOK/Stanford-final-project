@@ -9,7 +9,7 @@ def main():
     """
 
     """
-    Milestone 1: Have the user input weight, distance and time with a single activity - cycling
+    Milestone 1: Have the user input weight, distance and time for a single activity - cycling
     Milestone 2: Add formulas for calculating average speed and how much calories have been burned
     Milestone 3: Add running as a second activity
     Milestone 4: Let user choose activity
@@ -25,12 +25,22 @@ def main():
     """)
 
 
+    activity = get_activity()
     weight = get_weight()
+
     distance = get_distance()
     time = get_time()
 
 
-    calories_burned = calculate_calories(weight, distance, time)
+    if activity == "1":
+        print()
+        print("Today you've been Cycling")
+        calories_burned = calculate_cycling_calories(weight, distance, time)
+    elif activity == "2":
+        print()
+        print("Today you've been Running")
+        calories_burned = calculate_running_calories(weight, distance, time)
+
     avg_speed = average_speed(distance, time)
 
     print(f"Your average speed was {avg_speed} km/h")
@@ -40,6 +50,13 @@ def main():
 # Create our starting variables
 def get_weight():
     return float(input("Provide your weight (kg): ")) # provide the user's weight
+
+# Makes the user choose the activity type
+def get_activity():
+    print("Choose activity: ")
+    print("1. Cycling")
+    print("2. Running")
+    return input("Make your selection: ")
 
 def get_distance():
     return float(input("How far did you go? (km): ")) # provide the distance covered by the user
@@ -53,10 +70,10 @@ def average_speed(distance, time):
     return round(speed, 1)
 
 """
-Calories are estimated using the MET (Metabolic Equivalent of Task) formula commonly used in exercise physiology. 
+Calories are estimated using the MET (Metabolic Equivalent of Task) formula commonly used in exercise physiology.
 The program determines cycling intensity from the user's average speed and applies an appropriate MET value.
 """
-def calculate_calories(weight, distance, time):
+def calculate_cycling_calories(weight, distance, time):
     speed = distance/time
 
     if speed < 16:
@@ -72,6 +89,28 @@ def calculate_calories(weight, distance, time):
 
     calories = round(met * weight * time)
     return calories
+
+
+def calculate_running_calories(weight, distance, time):
+    speed = distance/time
+
+    if speed <= 8:
+        met = 8.3
+    elif speed < 9.5:
+        met = 9.8
+    elif speed < 11:
+        met = 11
+    elif speed < 12.8:
+        met = 11.8
+    else:
+        met = 12
+
+    calories = round(met * weight * time)
+    return calories
+
+
+
+
 
 
 
