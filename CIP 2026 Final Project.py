@@ -11,7 +11,7 @@ def main():
     """
     Milestone 1: Have the user input weight, distance and time for a single activity - cycling
     Milestone 2: Add formulas for calculating average speed and how much calories have been burned
-    Milestone 3: Add running as a second activity
+    Milestone 3: Add running as a second activity and a new corresponding logic for calculating burned calories
     Milestone 4: Let user choose activity
     Milestone 5: Food preferences
     Milestone 6: AI meal suggestion
