@@ -1,3 +1,26 @@
+FOOD_OPTIONS = [
+    "rice",
+    "beans",
+    "chickpeas",
+    "potatoes",
+    "meat",
+    "fish",
+    "green peas",
+    "tomatoes",
+    "lettuce",
+    "onions",
+    "cheese",
+    "white cheese",
+    "corn",
+    "cucumbers",
+    "avocado",
+    "reddish",
+    "broccoli",
+    "eggs",
+    "iceberg salad",
+    "green salad"
+]
+
 def main():
 
     """
@@ -45,6 +68,9 @@ def main():
 
     print(f"Your average speed was {avg_speed} km/h")
     print(f"The amount of calories you've burned is {calories_burned}")
+
+    print()
+    choose_foods()
 
 
 # Create our starting variables
@@ -109,7 +135,11 @@ def calculate_running_calories(weight, distance, time):
     return calories
 
 
+def choose_foods():
+    print("Please select the foods you're willing to eat: ")
 
+    for i in range(len(FOOD_OPTIONS)):
+        print(f"{i + 1}. {FOOD_OPTIONS[i]}")
 
 
 
