@@ -8,6 +8,15 @@ def main():
     will provide example meals throughout the day to help restore the body.
     """
 
+    """
+    Milestone 1: Have the user input weight, distance and time with a single activity - cycling
+    Milestone 2: Add formulas for calculating average speed and how much calories have been burned
+    Milestone 3: Add running as a second activity
+    Milestone 4: Let user choose activity
+    Milestone 5: Food preferences
+    Milestone 6: AI meal suggestion
+    """
+
 
     print("""
     ╔════════════════════════════════════╗
@@ -15,9 +24,18 @@ def main():
     ╚════════════════════════════════════╝
     """)
 
-    get_weight()
-    get_distance()
-    get_time()
+
+    weight = get_weight()
+    distance = get_distance()
+    time = get_time()
+
+
+    calories_burned = calculate_calories(weight, distance, time)
+    avg_speed = average_speed(distance, time)
+
+    print(f"Your average speed was {avg_speed} km/h")
+    print(f"The amount of calories you've burned is {calories_burned}")
+
 
 # Create our starting variables
 def get_weight():
@@ -29,6 +47,31 @@ def get_distance():
 def get_time():
     return float(input("How long did it take you? (hours): ")) # provide the time it took to cover that distance
 
+# for more clarity we also want to calculate the average speed , so we'll make a new function for that purpose
+def average_speed(distance, time):
+    speed = distance/time
+    return round(speed, 1)
+
+"""
+Calories are estimated using the MET (Metabolic Equivalent of Task) formula commonly used in exercise physiology. 
+The program determines cycling intensity from the user's average speed and applies an appropriate MET value.
+"""
+def calculate_calories(weight, distance, time):
+    speed = distance/time
+
+    if speed < 16:
+        met = 4.0
+    elif speed < 19:
+        met = 6.8
+    elif speed < 22:
+        met = 8.0
+    elif speed < 25:
+        met = 10.0
+    else:
+        met = 12.0
+
+    calories = round(met * weight * time)
+    return calories
 
 
 
