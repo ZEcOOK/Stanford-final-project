@@ -14,7 +14,7 @@ FOOD_OPTIONS = [
     "corn",
     "cucumbers",
     "avocado",
-    "reddish",
+    "radish",
     "broccoli",
     "eggs",
     "iceberg salad",
@@ -44,6 +44,7 @@ def main():
     print("""
     ╔════════════════════════════════════╗
     ║     MEAL SUGGESTION GENERATOR      ║
+    ║   happy body after a good workout  ║
     ╚════════════════════════════════════╝
     """)
 
@@ -70,7 +71,11 @@ def main():
     print(f"The amount of calories you've burned is {calories_burned}")
 
     print()
-    choose_foods()
+    selected_foods = choose_foods()
+
+    print("You have selected the following food products: ")
+    print()
+    print(selected_foods)
 
 
 # Create our starting variables
@@ -79,7 +84,7 @@ def get_weight():
 
 # Makes the user choose the activity type
 def get_activity():
-    print("Choose activity: ")
+    print("Choose today's activity: ")
     print("1. Cycling")
     print("2. Running")
     return input("Make your selection: ")
@@ -134,12 +139,41 @@ def calculate_running_calories(weight, distance, time):
     calories = round(met * weight * time)
     return calories
 
-
+# We build the function for selecting foods
 def choose_foods():
-    print("Please select the foods you're willing to eat: ")
+    print("Please select the foods you want to eat today: ")
 
+# Listing all the values of the food list with numerical values
     for i in range(len(FOOD_OPTIONS)):
         print(f"{i + 1}. {FOOD_OPTIONS[i]}")
+
+    selected_foods = []
+
+# We put the selection in a while loop so the user can keep choosing until he hits "Enter"
+# We want the chosen numbers to be within the range of the food list
+# We also want to make sure the choice is an actual number, not a letter (remains to be done)
+
+    while True:
+        choice = input("Enter food number (Press Enter when done): ")
+
+        if choice == "":
+            break
+
+        choice = int(choice)
+
+        if choice < 1 or choice > len(FOOD_OPTIONS):
+            print("Please select a valid food number.")
+            continue
+
+        index = int(choice) - 1
+        food = FOOD_OPTIONS[index]
+
+        if food not in selected_foods:
+            selected_foods.append(food)
+        else:
+            print("You've already chosen this food type.")
+
+    return selected_foods
 
 
 
