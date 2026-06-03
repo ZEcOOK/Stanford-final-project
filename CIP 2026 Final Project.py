@@ -1,4 +1,3 @@
-import os
 from openai import OpenAI
 from apikey import OPENAI_API_KEY
 
@@ -65,10 +64,12 @@ def main():
 
 
     if activity == "1":
+        activity_name = "Cycling"
         print()
         print("Today you've been Cycling")
         calories_burned = calculate_cycling_calories(weight, distance, time)
     elif activity == "2":
+        activity_name = "Running"
         print()
         print("Today you've been Running")
         calories_burned = calculate_running_calories(weight, distance, time)
@@ -88,13 +89,14 @@ def main():
 
     prompt = create_meal_prompt(
         weight,
-        activity,
+        activity_name,
         calories_burned,
         selected_foods
     )
 
     meal_plan = get_meal_suggestion(prompt)
 
+    print("\nHere is your suggested meal plan:\n")
     print(meal_plan)
 
 
@@ -196,9 +198,9 @@ def choose_foods():
     return selected_foods
 
 
-"""
-The final part of the program, the actual meal suggestion implementation, was done using AI to help.
-"""
+
+# The final part of the program, the actual meal suggestion implementation, was done using AI to help.
+
 
 def load_prompt_template():
     with open("meal_prompt.txt", "r", encoding="utf-8") as file:
