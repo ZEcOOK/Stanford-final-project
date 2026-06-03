@@ -44,7 +44,8 @@ def main():
     print("""
     ╔════════════════════════════════════╗
     ║     MEAL SUGGESTION GENERATOR      ║
-    ║   happy body after a good workout  ║
+    ║              for a                 ║
+    ║ healthy body after a good workout  ║
     ╚════════════════════════════════════╝
     """)
 
@@ -73,6 +74,7 @@ def main():
     print()
     selected_foods = choose_foods()
 
+    print()
     print("You have selected the following food products: ")
     print()
     print(selected_foods)
