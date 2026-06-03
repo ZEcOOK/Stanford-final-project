@@ -1,4 +1,4 @@
-# Meal Planner
+# Meal Suggestion Generator
 
 ## Overview
 
@@ -90,7 +90,7 @@ git clone <repository-url>
 Navigate to the project directory:
 
 ```bash
-cd meal-planner
+cd meal-suggestion-generator
 ```
 
 Run the program:
