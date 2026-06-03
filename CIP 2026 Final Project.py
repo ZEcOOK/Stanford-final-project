@@ -1,3 +1,9 @@
+from openai import OpenAI
+from apikey import OPENAI_API_KEY
+
+client = OpenAI(api_key=OPENAI_API_KEY)
+import os
+
 FOOD_OPTIONS = [
     "rice",
     "beans",
@@ -176,6 +182,10 @@ def choose_foods():
             print("You've already chosen this food type.")
 
     return selected_foods
+
+def load_prompt_from_file(filename):
+    with open(filename, "r", encoding="utf-8") as file:
+        return file.read()
 
 
 
