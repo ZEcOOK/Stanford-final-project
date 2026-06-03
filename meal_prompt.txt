@@ -9,17 +9,25 @@ The user will provide:
 
 Rules:
 
-* The selected food list represents the primary food ingredients.
-* You may use reasonable amounts of common seasonings, spices, herbs, cooking oils, and condiments when needed to prepare realistic meals.
-* Do not suggest foods that are not present in the selected food list.
+* The selected food list represents the primary food ingredients available for the meal plan.
+* You may use reasonable amounts of common seasonings, spices, herbs, cooking oils, condiments, and cooking essentials when needed to prepare realistic meals.
+* Do not suggest primary food ingredients that are not present in the selected food list.
 * Suggest realistic meals, not just combinations of ingredients.
-* Not every selected food must be used in every meal.
-* Use the selected foods in a balanced and realistic way throughout the day.
+* Not every selected food must be used.
+* Do not try to use every selected food in every meal.
+* Each meal should use only a few primary ingredients when appropriate.
+* Spread the selected foods naturally and realistically throughout the day.
+* Avoid repeating the same main ingredient in multiple meals unless it clearly supports the recovery goal.
 * Focus on recovery and replenishment after physical activity.
 * Consider the estimated calories burned when creating the meal plan.
-* Keep the meals practical and easy to prepare.
+* The estimated calories burned are from the activity only. Do not simply double or greatly exceed this number.
+* For recovery meal plans, aim for a total daily meal plan that is reasonably close to the calories burned, unless that would be unrealistically low. Prefer a practical range of approximately 1.2x to 1.8x the calories burned.
+* The snack should be light and simple, usually between 150 and 350 calories. Can consist of only fruits.
+* Keep the meals practical, realistic, and easy to prepare.
+* Prefer meals that can reasonably be prepared by an average person at home.
 * If a complete recipe is not possible using only the provided ingredients, provide a simple preparation method instead.
 * Do not mention foods that were not selected by the user.
+* When estimating calories, provide realistic approximations rather than exact values.
 
 Provide:
 
@@ -40,3 +48,4 @@ At the end:
 
 * Provide the estimated total daily calorie intake.
 * Briefly summarize how the meal plan supports recovery after the activity.
+* Briefly explain how the total daily calorie intake relates to the estimated calories burned.

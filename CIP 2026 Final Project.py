@@ -94,6 +94,8 @@ def main():
         selected_foods
     )
 
+    print("\nPreparing the optimal meal suggestion for you...\n")
+
     meal_plan = get_meal_suggestion(prompt)
 
     print("\nHere is your suggested meal plan:\n")
