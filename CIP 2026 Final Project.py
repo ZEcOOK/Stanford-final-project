@@ -1,8 +1,9 @@
+import os
 from openai import OpenAI
 from apikey import OPENAI_API_KEY
 
 client = OpenAI(api_key=OPENAI_API_KEY)
-import os
+
 
 FOOD_OPTIONS = [
     "rice",
@@ -84,6 +85,17 @@ def main():
     print("You have selected the following food products: ")
     print()
     print(selected_foods)
+
+    prompt = create_meal_prompt(
+        weight,
+        activity,
+        calories_burned,
+        selected_foods
+    )
+
+    meal_plan = get_meal_suggestion(prompt)
+
+    print(meal_plan)
 
 
 # Create our starting variables
@@ -183,13 +195,40 @@ def choose_foods():
 
     return selected_foods
 
-def load_prompt_from_file(filename):
-    with open(filename, "r", encoding="utf-8") as file:
+
+"""
+The final part of the program, the actual meal suggestion implementation, was done using AI to help.
+"""
+
+def load_prompt_template():
+    with open("meal_prompt.txt", "r", encoding="utf-8") as file:
         return file.read()
 
+def create_meal_prompt(weight, activity, calories_burned, selected_foods):
+    base_prompt = load_prompt_template()
+
+    prompt = f"""
+{base_prompt}
+
+User Information:
+Weight: {weight} kg
+Activity: {activity}
+Estimated calories burned: {calories_burned}
+
+Selected foods:
+{", ".join(selected_foods)}
+"""
+
+    return prompt
 
 
+def get_meal_suggestion(prompt):
+    response = client.responses.create(
+        model="gpt-5",
+        input=prompt
+    )
 
+    return response.output_text
 
 if __name__ == '__main__':
     main()
