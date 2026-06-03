@@ -90,7 +90,7 @@ git clone <repository-url>
 Navigate to the project directory:
 
 ```bash
-cd meal-suggestion-generator
+cd meal-planner
 ```
 
 Run the program:
