@@ -104,7 +104,24 @@ def main():
 
 # Create our starting variables
 def get_weight():
-    return float(input("Provide your weight (kg): ")) # provide the user's weight
+    while True:
+        weight = input("Provide your weight (kg): ")
+
+        if weight == "":
+            print("You need to enter a weight.")
+            continue
+
+        if not weight.isdigit():
+            print("Please enter a whole number.")
+            continue
+
+        weight = int(weight)
+
+        if weight <= 0:
+            print("Weight must be greater than 0.")
+            continue
+
+        return weight
 
 # Makes the user choose the activity type
 def get_activity():
@@ -114,10 +131,32 @@ def get_activity():
     return input("Make your selection: ")
 
 def get_distance():
-    return float(input("How far did you go? (km): ")) # provide the distance covered by the user
+    while True:
+        distance = float(input("How far did you go? (km): ")) # provide the distance covered by the user
+
+        if distance <= 0:
+            print("Distance must be greater than 0.")
+            continue
+
+        if distance > 500:
+            print("Please enter a realistic distance.")
+            continue
+
+        return distance
 
 def get_time():
-    return float(input("How long did it take you? (hours): ")) # provide the time it took to cover that distance
+    while True:
+        time = float(input("How long did it take you? (hours): ")) # provide the time it took to cover that distance
+
+        if time <= 0:
+            print("Time must be greater than 0.") # Added as validation against unrealistic inputs
+            continue
+
+        if time > 12:
+            print("Please enter a realistic workout duration.") # Added as validation against unrealistic inputs
+            continue
+
+        return time
 
 # for more clarity we also want to calculate the average speed , so we'll make a new function for that purpose
 def average_speed(distance, time):
@@ -183,11 +222,17 @@ def choose_foods():
         if choice == "":
             break
 
+        if not choice.isdigit():
+            print("You can only use numbers for your selection.")
+            continue
+
         choice = int(choice)
 
         if choice < 1 or choice > len(FOOD_OPTIONS):
             print("Please select a valid food number.")
             continue
+
+
 
         index = int(choice) - 1
         food = FOOD_OPTIONS[index]
