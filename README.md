@@ -90,7 +90,7 @@ git clone <repository-url>
 Navigate to the project directory:
 
 ```bash
-cd meal-suggestion-generator
+cd meal-suggestion-generator (or however you've named it)
 ```
 
 Run the program:
@@ -116,6 +116,9 @@ All versions of this project include AI-powered meal generation.
 Users will need their own API key to access the AI functionality.
 
 API keys are not included in this repository for security reasons.
+
+See the "apikey.py" file for detailed instructions on how to generate your own API key. Not that you will
+need to download this file in the project directory and fill in the generated API key inside.
 
 The core calorie calculation and food selection features work independently of AI integration.
 
