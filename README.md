@@ -117,8 +117,10 @@ Users will need their own API key to access the AI functionality.
 
 API keys are not included in this repository for security reasons.
 
-See the "apikey.py" file for detailed instructions on how to generate your own API key. Not that you will
-need to download this file in the project directory and fill in the generated API key inside.
+See the "apikey_template.py" file for detailed instructions on how to generate your own API key.
+1. Download the apikey_template.py (should happen when you clone the repo)
+2. Rename the copy to apikey.py
+3. Paste your API key into OPENAI_API_KEY
 
 The core calorie calculation and food selection features work independently of AI integration.
 
